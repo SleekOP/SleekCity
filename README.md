@@ -49,7 +49,7 @@ The server checks checkpoint order, laps, finish order, times, deliveries and re
 ## 💡 Good to know
 
 - Driving on a phone needs landscape. The game asks you to rotate when you start.
-- 3D engine: [three.js](https://threejs.org) r128 (MIT licence), included in `public/vendor/`.
+- 3D engine: [three.js](https://threejs.org) r128 (MIT licence)
 
 ## 🙌 Credits
 
