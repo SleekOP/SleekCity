@@ -1,0 +1,39 @@
+{
+  // Sleek City Online: one Worker = game files (static assets, free + unlimited) + multiplayer backend.
+  "name": "sleek-city-online",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // The game itself (public/index.html ...). Static asset requests are free and never invoke the Worker.
+  // Only the multiplayer routes below run Worker code.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/ws/*"]
+  },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "RoomDO" },
+      { "name": "DIRECTORY", "class_name": "DirectoryDO" }
+    ]
+  },
+  // The Workers FREE plan only supports SQLite-backed Durable Objects (new_sqlite_classes).
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RoomDO", "DirectoryDO"] }
+  ],
+
+  // D1 database for accounts, cloud saves, wallet and developer mode.
+  // No id needed: Cloudflare creates the database automatically the first time you deploy (wrangler "automatic provisioning").
+  // The Worker creates its own tables on first use, so there is no migration step to run.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sleek-city-db" }
+  ],
+
+  "vars": {
+    // Optional protection for your free quota: only allow WebSocket connections from these sites.
+    // Example: "https://sleek-city-online.YOURNAME.workers.dev,https://yourgame.netlify.app"
+    // Empty = allow every origin.
+    "ALLOWED_ORIGINS": ""
+  }
+}
